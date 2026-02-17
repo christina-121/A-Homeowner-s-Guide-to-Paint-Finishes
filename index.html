@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>paint finishes guide · choose the right sheen for every room</title>
+  <!-- Font & base for clean UI/UX with amazing animation -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e3e0da 0%, #d4cfc7 100%);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: #2c2a27;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .article-card {
+      max-width: 1100px;
+      background: rgba(255, 255, 250, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 4rem 4rem 3.2rem 3.2rem;
+      box-shadow: 0 60px 95px -35px #6f6250, 0 30px 40px -15px #4b4134;
+      padding: 3rem 3.2rem;
+      border: 1px solid rgba(245, 235, 220, 0.7);
+      transition: transform 0.3s ease, box-shadow 0.5s;
+      animation: finishRise 0.9s cubic-bezier(0.12, 0.75, 0.3, 1) forwards;
+    }
+
+    .article-card:hover {
+      box-shadow: 0 80px 120px -35px #b29062;
+    }
+
+    @keyframes finishRise {
+      0% { opacity: 0; transform: translateY(45px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* sheen blinking animation */
+    @keyframes sheenPulse {
+      0% { background: rgba(240, 225, 200, 0.2); border-left-color: #b8864b; border-right-color: #b8864b; }
+      40% { background: rgba(240, 225, 200, 0.5); border-left-color: #eab358; border-right-color: #eab358; }
+      80% { background: rgba(240, 225, 200, 0.25); border-left-color: #b8864b; border-right-color: #b8864b; }
+      100% { background: rgba(240, 225, 200, 0.2); border-left-color: #b8864b; border-right-color: #b8864b; }
+    }
+
+    .blink-sheen {
+      animation: sheenPulse 3.3s infinite ease-in-out;
+      border-left: 12px solid #a5713e;
+      border-right: 12px solid #a5713e;
+      border-radius: 4rem;
+      padding: 2.2rem 2.5rem;
+      background: rgba(250, 235, 210, 0.3);
+      margin: 3rem 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(145deg, #9e7b50, #6f5538);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 4px solid #eddbbc;
+      padding-bottom: 1rem;
+    }
+
+    .title-emoji {
+      font-size: 3.8rem;
+      filter: drop-shadow(2px 8px 16px #c8a471);
+    }
+
+    .subhead {
+      font-size: 1.4rem;
+      font-weight: 340;
+      color: #a87d4b;
+      margin-bottom: 2.2rem;
+      padding-left: 2.2rem;
+      border-left: 8px solid #e7aa4d;
+      background: #faf1e470;
+      border-radius: 0 80px 80px 0;
+      padding: 0.8rem 2.2rem;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      font-weight: 580;
+      margin: 2.8rem 0 1.4rem 0;
+      color: #8e6a3f;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 3px dashed #e3caac;
+      padding-bottom: 0.6rem;
+    }
+
+    h2 span {
+      font-size: 2.7rem;
+    }
+
+    h3 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin: 2rem 0 1rem;
+      color: #ac7f46;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    p {
+      margin-bottom: 1.3rem;
+      font-weight: 350;
+      color: #6a543d;
+      font-size: 1.1rem;
+    }
+
+    /* sheen grid: flat, eggshell, satin, semi-gloss, high-gloss */
+    .sheen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .sheen-card {
+      background: #ffffffee;
+      border-radius: 3rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 22px 40px -22px #b58245;
+      transition: all 0.3s;
+      border: 1px solid white;
+      backdrop-filter: blur(2px);
+      text-align: center;
+    }
+
+    .sheen-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: white;
+      border-color: #dba85a;
+      box-shadow: 0 32px 48px -28px #c08a47;
+    }
+
+    .sheen-icon {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sheen-title {
+      font-weight: 650;
+      font-size: 1.8rem;
+      color: #966a37;
+      margin: 0.5rem 0 0.3rem;
+    }
+
+    .badge-sheen {
+      background: #d68f44;
+      color: #3e3024;
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-block;
+      margin: 1rem 0 0.2rem;
+    }
+
+    /* graphic strip */
+    .graphic-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 45px;
+      background: #f5eadb;
+      border-radius: 150px;
+      padding: 2rem 3.5rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .graphic-icon {
+      font-size: 4rem;
+      filter: drop-shadow(0 8px 18px #d6a66b);
+      transition: transform 0.2s;
+    }
+
+    .graphic-icon:hover {
+      transform: rotate(8deg) scale(1.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffffee;
+      border-radius: 3rem;
+      overflow: hidden;
+      box-shadow: 0 20px 42px -22px #b58245;
+      margin: 2.5rem 0;
+      backdrop-filter: blur(4px);
+    }
+
+    th {
+      background: #b8864b;
+      color: white;
+      font-weight: 500;
+      padding: 1.2rem 1.5rem;
+      text-align: left;
+      font-size: 1.2rem;
+    }
+
+    td {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid #eedbc2;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer-links {
+      margin-top: 5rem;
+      padding-top: 2.8rem;
+      border-top: 6px solid #eddbbc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.8rem;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: #faf3e9;
+      border-radius: 80px 80px 40px 40px;
+      padding: 2rem 3.5rem;
+      backdrop-filter: blur(3px);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.8rem 2.2rem;
+      border-radius: 70px;
+      background: white;
+      border: 1px solid #e8cdb0;
+      color: #8e6a3f;
+      transition: all 0.25s;
+      box-shadow: 0 6px 18px #dfbf9b;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links a:hover {
+      background: #f7eadb;
+      border-color: #c99e4b;
+      transform: scale(1.07);
+      box-shadow: 0 18px 28px #d1ad81;
+    }
+
+    .blink-dot {
+      width: 16px;
+      height: 16px;
+      background: #ecaa4b;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 12px;
+      animation: dotPaint 1.8s infinite;
+    }
+
+    @keyframes dotPaint {
+      0% { opacity: 0.4; background: #cc8228; }
+      50% { opacity: 1; background: #ffc468; box-shadow: 0 0 22px #f5a93b; }
+      100% { opacity: 0.4; background: #cc8228; }
+    }
+
+    @media (max-width: 750px) {
+      .article-card { padding: 2rem 1.5rem; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="article-card">
+  <h1>
+    <span class="title-emoji">🖌️🎨</span> paint finishes guide
+  </h1>
+  <div class="subhead">flat · eggshell · satin · semi‑gloss · high‑gloss · where to use them</div>
+
+  <!-- intro with blinking dot -->
+  <p><span class="blink-dot"></span> <strong>Choosing a paint color is hard enough — then you have to pick a finish.</strong> But sheen isn't just about looks: it affects durability, cleanability, and how light plays in a room. This guide explains the differences between flat, eggshell, satin, semi‑gloss, and high‑gloss finishes, and helps you decide which works best for every room in your Bloomington home.</p>
+
+  <!-- graphic strip -->
+  <div class="graphic-strip">
+    <span class="graphic-icon">🖌️✨</span>
+    <span class="graphic-icon">🏠🛋️</span>
+    <span class="graphic-icon">💡🔆</span>
+    <span class="graphic-icon">🧼💧</span>
+  </div>
+
+  <!-- sheen grid: five finishes -->
+  <h2><span>🔍</span> five common sheens compared</h2>
+  <div class="sheen-grid">
+    <div class="sheen-card">
+      <div class="sheen-icon">⚪🌫️</div>
+      <div class="sheen-title">flat</div>
+      <p>No shine, hides imperfections. Ideal for low‑traffic ceilings and adult bedrooms. Not washable.</p>
+      <span class="badge-sheen">touch‑up friendly</span>
+    </div>
+    <div class="sheen-card">
+      <div class="sheen-icon">🥚✨</div>
+      <div class="sheen-title">eggshell</div>
+      <p>Slight low lustre. living rooms, dining rooms — hides flaws, slightly washable.</p>
+      <span class="badge-sheen">most popular</span>
+    </div>
+    <div class="sheen-card">
+      <div class="sheen-icon">🧴🪞</div>
+      <div class="sheen-title">satin</div>
+      <p>Velvety sheen. Kitchens, kids' rooms, hallways — durable and easy to clean.</p>
+      <span class="badge-sheen">high traffic</span>
+    </div>
+    <div class="sheen-card">
+      <div class="sheen-icon">💡✨</div>
+      <div class="sheen-title">semi‑gloss</div>
+      <p>Noticeable shine. Trim, doors, cabinets, bathrooms — stands up to moisture and scrubbing.</p>
+      <span class="badge-sheen">durable & shiny</span>
+    </div>
+    <div class="sheen-card">
+      <div class="sheen-icon">✨🪞</div>
+      <div class="sheen-title">high‑gloss</div>
+      <p>Ultra‑reflective. Accent pieces, furniture, specialty trim — extremely durable, shows every imperfection.</p>
+      <span class="badge-sheen">dramatic effect</span>
+    </div>
+  </div>
+
+  <!-- blinking block: why sheen matters -->
+  <div class="blink-sheen">
+    <h3 style="margin-top:0; display:flex; gap:12px;"><span>🏡🎨</span> why sheen matters in bloomington homes</h3>
+    <p>Indiana weather means humidity, temperature swings, and active families. The right finish protects walls from moisture in bathrooms, fingerprints in hallways, and sunlight fading. Professionals offering <strong>Residential painting services</strong> like Miller Precision Painting know that prep and product choice are everything — they’ll help you match sheen to your lifestyle and room function.</p>
+  </div>
+
+  <!-- detailed comparison table -->
+  <h2><span>📋</span> finish comparison: durability, cleanability, light</h2>
+  <table>
+    <thead><tr><th>finish</th><th>durability</th><th>cleanability</th><th>light reflection</th><th>best for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>flat</strong></td><td>low</td><td>not washable (touch‑up only)</td><td>minimal, hides flaws</td><td>ceilings, low‑traffic walls</td></tr>
+      <tr><td><strong>eggshell</strong></td><td>medium</td><td>lightly washable</td><td>soft glow</td><td>living rooms, bedrooms, dining</td></tr>
+      <tr><td><strong>satin</strong></td><td>high</td><td>easily washable</td><td>noticeable sheen</td><td>kitchens, kids' rooms, hallways</td></tr>
+      <tr><td><strong>semi‑gloss</strong></td><td>very high</td><td>scrubbable</td><td>bright, shiny</td><td>trim, doors, cabinets, bathrooms</td></tr>
+      <tr><td><strong>high‑gloss</strong></td><td>extremely high</td><td>very scrubbable</td><td>mirror‑like</td><td>furniture, accent features</td></tr>
+    </tbody>
+  </table>
+
+  <!-- extra graphic strip 2 -->
+  <div style="display: flex; gap: 24px; justify-content: space-around; font-size: 3.2rem; margin: 2.5rem 0;">
+    <span>🖌️➡️🏠</span> <span>🧼💧</span> <span>💡🔆</span> <span>🏡✅</span>
+  </div>
+
+  <!-- room‑by‑room guide -->
+  <h2><span>🏠</span> room‑by‑room recommendations</h2>
+  <p>Every room has different needs. Here’s a quick cheat sheet for Bloomington homeowners:</p>
+  <ul style="margin:1rem 0 1.5rem 2.5rem; list-style-type: '✅ '; font-size:1.1rem;">
+    <li><strong>🛋️ living room:</strong> eggshell or satin — balances warmth and washability.</li>
+    <li><strong>🍽️ dining room:</strong> eggshell (low glare, elegant).</li>
+    <li><strong>🛏️ bedroom:</strong> flat or eggshell — calm, hides imperfections.</li>
+    <li><strong>👶 kids' room / playroom:</strong> satin — scrubbable, durable.</li>
+    <li><strong>🍳 kitchen:</strong> satin on walls, semi‑gloss on cabinets/trim — easy cleaning.</li>
+    <li><strong>🚿 bathroom:</strong> semi‑gloss or satin — moisture resistant.</li>
+    <li><strong>🚪 trim & doors:</strong> semi‑gloss or high‑gloss — stands up to bumps and cleaning.</li>
+    <li><strong>🧱 ceilings:</strong> flat — hides flaws, no glare.</li>
+  </ul>
+
+  <!-- prep & application tips -->
+  <h3><span>🛠️</span> prep makes the finish</h3>
+  <p>No matter the sheen, surface preparation is critical. Glossier paints show every bump and brushstroke. Professional painters:</p>
+  <ul style="margin:1rem 0 1.5rem 2.5rem; list-style-type: '🔨 '; font-size:1.1rem;">
+    <li>fill holes and sand smooth</li>
+    <li>caulk trim gaps for crisp lines</li>
+    <li>prime appropriately (especially important for gloss on bare wood or stain‑blocking)</li>
+    <li>use high‑quality brushes/rollers to avoid stippling</li>
+  </ul>
+
+  <!-- local pro insight -->
+  <div style="background: #f3e7da; border-radius: 3rem; padding: 2rem 2.5rem; margin: 2.5rem 0;">
+    <span style="font-size:2.8rem; margin-right: 16px;">🧑‍🎨🏡</span>
+    <strong style="font-size:1.7rem;">working with a local painting pro</strong>
+    <p style="margin-top:0.8rem;">A trusted Bloomington company like <strong>GMB</strong> can help you navigate finish choices based on your home’s lighting, wall condition, and lifestyle. They often offer free consultations and can show you samples on your actual walls. Many also provide specialized services like <strong>cabinet painting</strong> where a factory‑like finish (often semi‑gloss or high‑gloss) requires extra prep and spray equipment.</p>
+  </div>
+
+  <!-- common mistakes -->
+  <h3><span>⚠️</span> common sheen mistakes to avoid</h3>
+  <ul style="margin:1rem 0 1.5rem 2.5rem; list-style-type: '❌ '; font-size:1.1rem;">
+    <li>using flat in a bathroom or kitchen (moisture damage, impossible to clean)</li>
+    <li>putting semi‑gloss on imperfect walls (every defect glares)</li>
+    <li>mixing sheens on adjacent surfaces without considering light (e.g., satin walls with semi‑gloss trim is standard, but check contrast)</li>
+    <li>forgetting to test samples — sheen looks different under natural vs. artificial light</li>
+  </ul>
+
+  <!-- final educational note -->
+  <p><span class="blink-dot"></span> Choosing the right paint finish is about balancing beauty and practicality. By understanding each sheen’s strengths, you can create rooms that look great and wear well. Whether you’re a DIYer or hiring a pro, this guide helps you speak the language and make confident decisions. For expert help in Bloomington, reach out to a trusted local painter — they’ll ensure your finishes are applied flawlessly.</p>
+
+  <!-- Links exactly as requested: at the end -->
+  <div class="footer-links">
+    <a href="https://millerprecisionservices.net/" target="_blank" rel="noopener">🏡 Residential painting services</a>
+    <a href="https://share.google/WK9HTUzwpLmQtnCRd" target="_blank" rel="noopener">⭐ GMB</a>
+  </div>
+
+  <!-- footer note -->
+  <div style="text-align: center; margin-top: 2.2rem; font-size: 0.95rem; color: #a87d4b;">
+    🖌️ paint finishes guide · 100% educational, zero fluff.
+  </div>
+</div>
+</body>
+</html>
